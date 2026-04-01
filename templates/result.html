@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 style="color:
+    {% if resume_score < 40 %} red
+    {% elif resume_score < 70 %} orange
+    {% else %} lightgreen
+    {% endif %}
+    ">
+    📊 Resume Score: {{ resume_score }}%
+    </h2>
+
+    <div class="progress-bar">
+        <div class="progress" style="width: {{ resume_score }}%"></div>
+    </div>
+
+    <h3>🎯 Job Match: {{ match_score }}%</h3>
+
+    <h3>💡 Feedback</h3>
+    <p>{{ feedback }}</p>
+
+    <h3><i class="fas fa-check-circle"></i> Skills</h3>
+    <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3><i class="fas fa-times-circle"></i> Missing Skills</h3>
+    <ul>
+        {% for skill in missing_skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3><i class="fas fa-chart-line"></i> Skill Usage</h3>
+    <ul>
+        {% for skill, count in skill_count.items() %}
+        <li>{{ skill }} → {{ count }}</li>
+        {% endfor %}
+    </ul>
+
+    <button onclick="window.print()">📄 Download Report</button>
+
+    <br><br>
+
+    <a href="/">⬅ Back</a>
+
+</div>
+
+</body>
+</html>
